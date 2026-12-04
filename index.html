@@ -22,7 +22,7 @@ section{padding:55px 0}.section-head{display:flex;justify-content:space-between;
 <body>
 <header><div class="wrap"><nav>
 <a class="brand" href="#"><span>IBRAHIM</span> GAMES HUB</a>
-<div class="navlinks"><a href="#games">Games</a><a href="#custom">Custom Game</a><a href="#order">Order</a><a href="#contact">Contact</a></div>
+<div class="navlinks"><a href="#games">Games</a><a href="#play">Play Demos</a><a href="#custom">Custom Game</a><a href="#order">Order</a><a href="#contact">Contact</a></div>
 <a class="btn" href="#games">Explore Games</a>
 </nav></div></header>
 <main>
@@ -31,13 +31,21 @@ section{padding:55px 0}.section-head{display:flex;justify-content:space-between;
 <div class="hero-art"><div class="controller">🎮</div><div class="art-caption">LEVEL UP YOUR IDEAS</div></div>
 </div>
 <div class="wrap">
-<section id="games"><div class="section-head"><div><div class="eyebrow">Game collection</div><h2>Ready-made games</h2><p>Choose a game and send an order on WhatsApp.</p></div></div>
+<section id="games"><div class="section-head"><div><div class="eyebrow">Game collection</div><h2>Ready-made games</h2><p>These are sample concepts. Try the free demos below or ask Ibrahim about a custom game.</p></div></div>
 <div class="grid">
-<article class="game"><div class="game-art">🚀</div><div class="game-body"><h3>Space Adventure</h3><p>A fast-paced space game concept. Ask us for details and availability.</p><div class="game-foot"><span class="price">Price: Ask on WhatsApp</span><button class="btn" onclick="buyGame('Space Adventure')">Buy Now</button></div></div></article>
-<article class="game"><div class="game-art">🧩</div><div class="game-body"><h3>Puzzle Quest</h3><p>Brain-teasing puzzle adventure. Ask us for details and availability.</p><div class="game-foot"><span class="price">Price: Ask on WhatsApp</span><button class="btn" onclick="buyGame('Puzzle Quest')">Buy Now</button></div></div></article>
-<article class="game"><div class="game-art">🏎️</div><div class="game-body"><h3>Neon Racer</h3><p>A neon racing game concept. Ask us for details and availability.</p><div class="game-foot"><span class="price">Price: Ask on WhatsApp</span><button class="btn" onclick="buyGame('Neon Racer')">Buy Now</button></div></div></article>
+<article class="game"><div class="game-art">🚀</div><div class="game-body"><h3>Space Adventure</h3><p>A fast-paced space game concept. Ask us for details and availability.</p><div class="game-foot"><span class="price">Demo concept</span><button class="btn" onclick="buyGame('Space Adventure')">Ask About Game</button></div></div></article>
+<article class="game"><div class="game-art">🧩</div><div class="game-body"><h3>Puzzle Quest</h3><p>Brain-teasing puzzle adventure. Ask us for details and availability.</p><div class="game-foot"><span class="price">Demo concept</span><button class="btn" onclick="buyGame('Puzzle Quest')">Ask About Game</button></div></div></article>
+<article class="game"><div class="game-art">🏎️</div><div class="game-body"><h3>Neon Racer</h3><p>A neon racing game concept. Ask us for details and availability.</p><div class="game-foot"><span class="price">Demo concept</span><button class="btn" onclick="buyGame('Neon Racer')">Ask About Game</button></div></div></article>
 </div><p class="hint">These are sample listings. Replace the names, descriptions and prices with your actual games before publishing.</p>
 </section>
+
+<section id="play"><div class="section-head"><div><div class="eyebrow">Play in your browser</div><h2>Free mini games</h2><p>Try these simple demo games while our full game collection is coming soon.</p></div></div>
+<div class="grid">
+ <article class="game"><div class="game-art">⭐</div><div class="game-body"><h3>Catch the Star</h3><p>Click the star as many times as you can in 15 seconds.</p><div class="game-foot"><span class="price" id="starScore">Score: 0</span><button class="btn" id="starStart" onclick="startStarGame()">Play Now</button></div><div id="starArea" style="display:none;margin-top:14px;background:#0b1223;border:1px solid #344260;border-radius:12px;padding:12px;text-align:center"><div id="starTime">Time: 15s</div><button id="starTarget" onclick="hitStar()" style="font-size:32px;background:transparent;border:0;cursor:pointer">⭐</button></div></div></article>
+ <article class="game"><div class="game-art">🔢</div><div class="game-body"><h3>Number Quest</h3><p>Guess the secret number between 1 and 20.</p><div class="field"><label for="guessInput">Your guess</label><input id="guessInput" type="number" min="1" max="20" placeholder="1–20"></div><div class="game-foot"><span class="price" id="guessMsg">Ready to play?</span><button class="btn" onclick="guessNumber()">Guess</button></div><button class="btn secondary full" style="margin-top:10px" onclick="resetGuess()">New Number</button></div></article>
+ <article class="game"><div class="game-art">✊</div><div class="game-body"><h3>Rock Paper Scissors</h3><p>Choose your move and play against the computer.</p><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn secondary" onclick="playRps('Rock')">✊ Rock</button><button class="btn secondary" onclick="playRps('Paper')">✋ Paper</button><button class="btn secondary" onclick="playRps('Scissors')">✌️ Scissors</button></div><p id="rpsMsg" style="margin-top:12px">Make your move!</p></div></article>
+</div></section>
+
 <section id="custom"><div class="two-col">
 <div class="panel"><div class="eyebrow">Have an idea?</div><h3>Request a custom game</h3><p>Describe the game you want. Your request will open in WhatsApp.</p>
 <form id="customForm">
@@ -66,5 +74,13 @@ function openChat(){const message=prompt("Apna message likhein:");if(message&&me
 document.getElementById("customForm").addEventListener("submit",function(e){e.preventDefault();const name=document.getElementById("cname").value.trim(),phone=document.getElementById("cphone").value.trim(),idea=document.getElementById("cidea").value.trim();sendWhatsApp("Assalam-o-Alaikum Ibrahim! I want a custom game.\nName: "+name+"\nCustomer phone: "+phone+"\nGame idea: "+idea);});
 document.getElementById("orderForm").addEventListener("submit",function(e){e.preventDefault();const name=document.getElementById("oname").value.trim(),phone=document.getElementById("ophone").value.trim(),game=document.getElementById("ogame").value,note=document.getElementById("onote").value.trim();sendWhatsApp("Assalam-o-Alaikum Ibrahim! I would like to order a game.\nName: "+name+"\nCustomer phone: "+phone+"\nGame: "+game+"\nExtra details: "+(note||"None"));});
 document.getElementById("year").textContent=new Date().getFullYear();
+
+let starCount=0, starSeconds=15, starTimer=null, secretNumber=Math.floor(Math.random()*20)+1;
+function startStarGame(){clearInterval(starTimer);starCount=0;starSeconds=15;document.getElementById("starScore").textContent="Score: 0";document.getElementById("starArea").style.display="block";document.getElementById("starStart").disabled=true;document.getElementById("starTime").textContent="Time: 15s";starTimer=setInterval(()=>{starSeconds--;document.getElementById("starTime").textContent="Time: "+starSeconds+"s";if(starSeconds<=0){clearInterval(starTimer);document.getElementById("starStart").disabled=false;document.getElementById("starStart").textContent="Play Again";document.getElementById("starTime").textContent="Time up! Final score: "+starCount;}},1000);}
+function hitStar(){if(starSeconds>0){starCount++;document.getElementById("starScore").textContent="Score: "+starCount;}}
+function guessNumber(){const v=Number(document.getElementById("guessInput").value),m=document.getElementById("guessMsg");if(!v||v<1||v>20){m.textContent="Enter 1–20";return;}if(v===secretNumber){m.textContent="Correct! You win 🎉";}else{m.textContent=v<secretNumber?"Too low — try again!":"Too high — try again!";}}
+function resetGuess(){secretNumber=Math.floor(Math.random()*20)+1;document.getElementById("guessInput").value="";document.getElementById("guessMsg").textContent="New number ready!";}
+function playRps(user){const choices=["Rock","Paper","Scissors"],cpu=choices[Math.floor(Math.random()*3)];let result=user===cpu?"It's a tie!":((user==="Rock"&&cpu==="Scissors")||(user==="Paper"&&cpu==="Rock")||(user==="Scissors"&&cpu==="Paper"))?"You win! 🎉":"Computer wins!";document.getElementById("rpsMsg").textContent="You: "+user+" · Computer: "+cpu+" — "+result;}
+
 </script>
 </body></html>
