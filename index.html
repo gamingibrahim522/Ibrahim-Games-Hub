@@ -628,7 +628,18 @@ if(canvas){
    npc.userData={axis,dir,speed:.035+(i%4)*.009,phase:i};
    scene.add(npc);pedestrians.push(npc);
  }
- let cash=0,cameraMode=0;
+ 
+let mission = 0;
+let wanted = 0;
+let carSpeed = 0;
+let inCar = false;
+let policeActive = false;
+let started = false;
+let walkPhase = 0;
+
+let cash = 0;
+let cameraMode = 0;
+
  const keys={};let touchX=0,touchZ=0;
  // Solid building boundaries: vehicles and the player cannot pass through buildings.
  function hitsBuilding(x,z,radius=2.45){
