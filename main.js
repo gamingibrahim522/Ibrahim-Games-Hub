@@ -4,7 +4,9 @@
 
 import { World } from "./world.js";
 import { Player } from "./player.js";
-
+import { Robbery } from "./robbery.js";
+import { Police } from "./police.js";
+import { Vehicles } from "./vehicles.js";
 class Game {
 
     constructor() {
