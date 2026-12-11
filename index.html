@@ -153,7 +153,11 @@ section{padding:55px 0}.section-head{display:flex;justify-content:space-between;
 </div><p class="hint">These are sample listings. Replace the names, descriptions and prices with your actual games before publishing.</p>
 </section>
 
-<section id="play"><div class="section-head"><div><div class="eyebrow">Play in your browser</div><h2>Free mini games</h2><p>Try these simple demo games while our full game collection is coming soon.</p></div></div>
+<section id="play"><!-- Adsterra Native Banner -->
+<div style="width:100%; max-width:1120px; margin:25px auto; padding:0 15px; text-align:center;">
+  <script async fetchpriority="high" data-cfasync="false" src="https://bauval.org/21/e6d3000b69b690714a1da3f39fce26f1"></script>
+  <div id="container-e6d3000b69b690714a1da3f39fce26f1"></div>
+</div><div class="section-head"><div><div class="eyebrow">Play in your browser</div><h2>Free mini games</h2><p>Try these simple demo games while our full game collection is coming soon.</p></div></div>
 <div class="grid">
  <article class="game"><div class="game-art">⭐</div><div class="game-body"><h3>Catch the Star</h3><p>Click the star as many times as you can in 15 seconds.</p><div class="game-foot"><span class="price" id="starScore">Score: 0</span><button class="btn" id="starStart" onclick="startStarGame()">Play Now</button></div><div id="starArea" style="display:none;margin-top:14px;background:#0b1223;border:1px solid #344260;border-radius:12px;padding:12px;text-align:center"><div id="starTime">Time: 15s</div><button id="starTarget" onclick="hitStar()" style="font-size:32px;background:transparent;border:0;cursor:pointer">⭐</button></div></div></article>
  <article class="game"><div class="game-art">🔢</div><div class="game-body"><h3>Number Quest</h3><p>Guess the secret number between 1 and 20.</p><div class="field"><label for="guessInput">Your guess</label><input id="guessInput" type="number" min="1" max="20" placeholder="1–20"></div><div class="game-foot"><span class="price" id="guessMsg">Ready to play?</span><button class="btn" onclick="guessNumber()">Guess</button></div><button class="btn secondary full" style="margin-top:10px" onclick="resetGuess()">New Number</button></div></article>
